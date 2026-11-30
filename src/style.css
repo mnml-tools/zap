@@ -44,6 +44,9 @@
   --field-focus-border: color-mix(in srgb, var(--focus) 65%, var(--control-border));
   --field-focus-ring: color-mix(in srgb, var(--focus) 18%, transparent);
   --selected: #efefef;
+  --selected-row: var(--soft);
+  --selected-row-number: var(--selected);
+  --selected-cell: var(--hover-strong);
   --null: var(--faint);
   --radius-control: 10px;
   --radius-surface: 16px;
@@ -70,6 +73,9 @@
   --indicator: var(--focus);
   --action-border: #777;
   --selected: #303030;
+  --selected-row: #3d3d3d;
+  --selected-row-number: #494949;
+  --selected-cell: #535353;
 }
 
 @layer mnml.components {
@@ -647,6 +653,15 @@ th {
 tbody tr:hover {
   background: var(--soft);
 }
+.selectable-results tbody td:not(.row-number) {
+  user-select: text;
+}
+
+.selectable-results tbody td:focus:not([data-selected='true']) {
+  outline: 1px solid var(--focus);
+  outline-offset: -1px;
+}
+
 .row-number {
   width: 43px;
   color: var(--faint);
@@ -1582,6 +1597,15 @@ th[aria-sort='descending'] {
   color: var(--muted);
 }
 
+.mnml-menu {
+  padding: 4px;
+  border-radius: var(--radius-control);
+}
+
+.mnml-menu button {
+  border-radius: 8px;
+}
+
 .tab-context-menu {
   width: 230px;
 }
@@ -1889,18 +1913,16 @@ th[aria-sort='descending'] {
 }
 
 /* Rows use a quiet band; cells selected for copying have a stronger fill and outline. */
-.selectable-table tr[data-row-selected='true'] {
-  --row-selection-blue: #1d8dba;
-}
-
-.selectable-table tr[data-row-selected='true']:not(.row-deleted):not(.row-edited) td:not(.cell-editing, .row-selector) {
-  background: color-mix(in srgb, var(--row-selection-blue) 7%, var(--background));
+.selectable-table
+  tr[data-row-selected='true']:not(.row-deleted, .row-edited)
+  td:not(.cell-editing, .row-selector, [data-selected='true']) {
+  background: var(--selected-row);
 }
 
 .selectable-table tr[data-row-selected='true'] .row-selector {
-  color: var(--row-selection-blue);
-  background: color-mix(in srgb, var(--row-selection-blue) 13%, var(--background));
-  box-shadow: inset 2px 0 var(--row-selection-blue);
+  color: var(--focus);
+  background: var(--selected-row-number);
+  box-shadow: inset 2px 0 var(--focus);
 }
 
 .selectable-table .row-selector {
@@ -1909,12 +1931,8 @@ th[aria-sort='descending'] {
 }
 
 .selectable-table td[data-selected='true']:not(.cell-editing) {
-  background: var(--hover-strong);
+  background: var(--selected-cell);
   box-shadow: inset 0 0 0 1px var(--focus);
-}
-
-.selectable-table tr[data-row-selected='true'] td[data-selected='true']:not(.cell-editing) {
-  background: color-mix(in srgb, var(--row-selection-blue) 22%, var(--background));
 }
 
 .row-inserted .row-number button {

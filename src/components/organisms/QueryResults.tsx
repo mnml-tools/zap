@@ -35,7 +35,7 @@ export function QueryResults({ running, result, active, onSelect }: Props) {
       <QueryResultTabs results={result.results} active={active} duration={result.durationMs} onSelect={onSelect} />
       {selected?.columns.length ? (
         <div className="grid-wrap">
-          <ReadOnlyTable columns={selected.columns} rows={selected.rows} />
+          <ReadOnlyTable key={active} columns={selected.columns} rows={selected.rows} selectable />
         </div>
       ) : (
         <div className="query-empty">
