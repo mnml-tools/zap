@@ -88,13 +88,21 @@ Download the packages from the workflow run's **Artifacts** section. Artifact
 names include the commit SHA and downloads are retained for 14 days. Extract
 `Zap-macos-universal.app.zip` to get `Zap.app`.
 
-To publish a GitHub Release, update the versions in `package.json`,
-`package-lock.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock`, and
-`src-tauri/tauri.conf.json`, commit the changes, then push a matching tag:
+To prepare a release, run one of these commands from the repository root:
+
+| Command | Example |
+| --- | --- |
+| `npm run version:patch` | `1.0.2` → `1.0.3` |
+| `npm run version:minor` | `1.0.2` → `1.1.0` |
+| `npm run version:major` | `1.0.2` → `2.0.0` |
+
+Each command synchronizes the npm and Cargo manifests and lockfiles with the
+Tauri configuration. To publish a GitHub Release, commit the changes, then
+create and push a matching tag:
 
 ```sh
-git tag v0.4.0
-git push origin v0.4.0
+git tag v1.0.3
+git push origin v1.0.3
 ```
 
 The release is published after both platform builds pass, with both packages

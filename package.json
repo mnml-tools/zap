@@ -13,7 +13,10 @@
     "format:check": "prettier --check src tests",
     "icons": "tauri icon src/assets/AppIcon.png",
     "icons:mac": "node scripts/build-macos-icon.mjs",
-    "build:mac": "tauri build --bundles app,dmg"
+    "build:mac": "tauri build --bundles app,dmg",
+    "version:patch": "node scripts/bump-version.mjs patch",
+    "version:minor": "node scripts/bump-version.mjs minor",
+    "version:major": "node scripts/bump-version.mjs major"
   },
   "dependencies": {
     "@mnml-tools/ui": "^0.1.0",
