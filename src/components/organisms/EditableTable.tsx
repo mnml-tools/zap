@@ -52,7 +52,7 @@ export function EditableTable({
   onCloseReference,
   ...actions
 }: Props) {
-  const selection = useColumnSelection(data, draft)
+  const selection = useColumnSelection(data.rows, draft ? { page: data, draft } : undefined)
   const newRows = Object.entries(draft?.rows ?? {}).filter(([, row]) => row.inserted)
   const { clear } = selection
   const editing = editor?.tab === active
