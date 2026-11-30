@@ -84,7 +84,7 @@ export function WorkspaceSidebar(props: Props) {
             onChange={props.setSearch}
           />
           <SidebarLabel>
-            TABLES <span>{tableCount}</span>
+            Catalog <span>{props.tables.length}</span>
           </SidebarLabel>
           <TableList
             tables={props.tables}
@@ -107,7 +107,7 @@ export function WorkspaceSidebar(props: Props) {
             onChange={props.setQuerySearch}
           />
           <SidebarLabel>
-            QUERIES{' '}
+            Queries{' '}
             <div className="query-list-actions">
               <span>{props.queries.length}</span>
               <Button aria-label="New query" title="New query" disabled={saving} onClick={props.newQuery}>
