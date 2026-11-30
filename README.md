@@ -18,7 +18,7 @@ Zap lets you browse tables, edit data, and save SQL queries in one workspace. It
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/zap-screenshot-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="docs/zap-screenshot-light.png">
-  <img src="docs/zap-screenshot-light.png" alt="Zap desktop workspace showing a SQLite database, table tabs, and selected member records">
+  <img src="docs/zap-screenshot-light.png" alt="Zap workspace showing a sample PostgreSQL catalog, open table tabs, and selected rows in the people table">
 </picture>
 
 View screenshots in [light mode](docs/zap-screenshot-light.png) or [dark mode](docs/zap-screenshot-dark.png).
