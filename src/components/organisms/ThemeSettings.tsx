@@ -1,9 +1,10 @@
-import { Button, useTheme } from '@mnml-tools/ui'
+import { useSyncExternalStore } from 'react'
+import { Button } from '@mnml-tools/ui'
 import { Check } from 'lucide-react'
-import { accents, modes, theme } from '../../services/theme'
+import { getTheme, modes, setTheme, subscribeTheme } from '../../services/theme'
 
 export function ThemeSettings() {
-  const { theme: mode, accent, setTheme, setAccent } = useTheme(theme)
+  const mode = useSyncExternalStore(subscribeTheme, getTheme)
 
   return (
     <section className="settings-section" aria-labelledby="theme-settings-title">
@@ -38,25 +39,6 @@ export function ThemeSettings() {
                 {item}
                 <Check size={14} aria-hidden="true" />
               </span>
-            </Button>
-          ))}
-        </div>
-      </div>
-      <div className="settings-option">
-        <h3 id="theme-accent-label">Accent colour</h3>
-        <div className="settings-theme-accents" role="group" aria-labelledby="theme-accent-label">
-          {accents.map((colour) => (
-            <Button
-              key={colour}
-              className="settings-accent-option"
-              data-swatch={colour}
-              aria-pressed={colour === accent}
-              onClick={() => setAccent(colour)}
-            >
-              <span className="settings-accent-swatch" aria-hidden="true">
-                <Check size={16} />
-              </span>
-              {colour}
             </Button>
           ))}
         </div>

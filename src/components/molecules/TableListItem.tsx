@@ -18,7 +18,6 @@ export function TableListItem({ table, active, dirty, disabled, onOpen, onContex
       <TableIcon table={table} size={15} />
       <span>{table.name}</span>
       {dirty && <DirtyIndicator />}
-      {table.schema && table.schema !== 'public' && <small>{table.schema}</small>}
     </SidebarItem>
   )
 }

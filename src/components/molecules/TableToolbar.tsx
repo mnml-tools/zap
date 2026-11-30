@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import type { Table } from '../../types/table'
 import { discardChangesShortcut } from '../../lib/shortcuts'
 import { Button, spinClassName, Spinner } from '@mnml-tools/ui'
+import { TableHeading } from './TableHeading'
 
 type Props = {
   table: Table
@@ -42,10 +43,7 @@ export function TableToolbar({
 
   return (
     <div className="table-toolbar">
-      <div>
-        <span className="eyebrow">{table.schema || 'DATABASE'}</span>
-        <h2>{table.name}</h2>
-      </div>
+      <TableHeading table={table} />
       <div className="table-actions">
         <Button disabled={saving || loading || !canInsert} onClick={onAddRow}>
           <Plus size={13} />

@@ -81,7 +81,6 @@ export function TableStructureEditor({ model, rows }: Props) {
     <>
       <div className="table-toolbar structure-toolbar">
         <div>
-          <span className="eyebrow">{model.table!.schema || 'DATABASE'}</span>
           <input
             className="structure-name"
             aria-label="Table name"

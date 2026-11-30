@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react'
+import { ChevronDown, Database } from 'lucide-react'
 import type { Table, TableDraft } from '../../types/table'
 import { tableKey, countChanges, isView } from '../../lib/tableState'
 import { TableListItem } from '../molecules/TableListItem'
@@ -19,28 +20,35 @@ type Props = {
 export function TableList({ tables, search, active, pending, disabled, onOpen, onCopy, onExport, onDelete }: Props) {
   const [menu, setMenu] = useState<{ table: Table; x: number; y: number }>()
   const dismissMenu = useCallback(() => setMenu(undefined), [])
-  const views = tables.filter(isView)
+  const filter = search.toLowerCase()
+  const schemas = new Map<string, Table[]>()
+
+  for (const table of tables) {
+    if (!`${table.schema}.${table.name}`.toLowerCase().includes(filter)) continue
+
+    const group = schemas.get(table.schema) ?? []
+    group.push(table)
+    schemas.set(table.schema, group)
+  }
 
   const items = (list: Table[]) =>
-    list
-      .filter((table) => `${table.schema}.${table.name}`.toLowerCase().includes(search.toLowerCase()))
-      .map((table) => (
-        <TableListItem
-          key={tableKey(table)}
-          table={table}
-          active={active === tableKey(table)}
-          dirty={countChanges(pending[tableKey(table)]) > 0}
-          disabled={disabled}
-          onOpen={onOpen}
-          onContextMenu={(event) => {
-            event.preventDefault()
-            if (disabled) return
+    list.map((table) => (
+      <TableListItem
+        key={tableKey(table)}
+        table={table}
+        active={active === tableKey(table)}
+        dirty={countChanges(pending[tableKey(table)]) > 0}
+        disabled={disabled}
+        onOpen={onOpen}
+        onContextMenu={(event) => {
+          event.preventDefault()
+          if (disabled) return
 
-            const rect = event.currentTarget.getBoundingClientRect()
-            setMenu({ table, x: event.clientX || rect.left, y: event.clientY || rect.bottom })
-          }}
-        />
-      ))
+          const rect = event.currentTarget.getBoundingClientRect()
+          setMenu({ table, x: event.clientX || rect.left, y: event.clientY || rect.bottom })
+        }}
+      />
+    ))
 
   // Views are read-only here, so they only offer actions that cannot change the database.
   const actions = (table: Table) =>
@@ -54,15 +62,17 @@ export function TableList({ tables, search, active, pending, disabled, onOpen, o
 
   return (
     <SidebarNav>
-      {items(tables.filter((table) => !isView(table)))}
-      {views.length > 0 && (
-        <>
-          <SidebarLabel className="sidebar-section-label">
-            VIEWS <span>{views.length}</span>
-          </SidebarLabel>
-          {items(views)}
-        </>
-      )}
+      {!schemas.size && <SidebarLabel>{filter ? 'No matching tables or views' : 'No tables or views'}</SidebarLabel>}
+      {[...schemas].map(([schema, group]) => (
+        <details className="catalog-schema" key={JSON.stringify([schema, filter])} open>
+          <summary>
+            <ChevronDown size={13} aria-hidden="true" />
+            <Database size={14} aria-hidden="true" />
+            <span>{schema || 'Tables'}</span>
+          </summary>
+          <div className="catalog-schema-items">{items(group)}</div>
+        </details>
+      ))}
       {menu && (
         <ContextMenu
           key={tableKey(menu.table)}
