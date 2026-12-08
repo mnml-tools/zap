@@ -157,7 +157,7 @@ Before archiving, the workflow verifies the app signature with `codesign`, valid
 
 The Linux build has its own step without Apple credentials. Version-tag builds on both platforms still use the existing updater secrets and release process.
 
-Test through **Actions → Desktop builds → Run workflow** on the branch containing your workflow edits before pushing a release tag. Download its artifact and test it on another Mac. For version releases, also keep the three updater secrets documented in the [README](../README.md#configure-github-signing-secrets).
+Before pushing a release tag, use the local signing and verification steps above to test the app on another Mac. The **Desktop builds** workflow runs when you push a version tag and uses the three updater secrets documented in the [README](../README.md#configure-github-signing-secrets).
 
 ## Troubleshooting
 

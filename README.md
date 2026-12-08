@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/mnml-tools/zap/actions/workflows/rust.yml"><img src="https://github.com/mnml-tools/zap/actions/workflows/rust.yml/badge.svg?branch=main" alt="Tauri tests status"></a>
-  <a href="https://github.com/mnml-tools/zap/actions/workflows/desktop.yml"><img src="https://github.com/mnml-tools/zap/actions/workflows/desktop.yml/badge.svg?branch=main" alt="Desktop builds status"></a>
+  <a href="https://github.com/mnml-tools/zap/actions/workflows/desktop.yml"><img src="https://github.com/mnml-tools/zap/actions/workflows/desktop.yml/badge.svg" alt="Desktop builds status"></a>
 </p>
 
 <p align="center">
@@ -79,8 +79,8 @@ Find the package in `src-tauri/target/release/bundle/appimage/` in your Linux ch
 
 ## Automated desktop builds
 
-The **Desktop builds** GitHub Actions workflow runs on every push to `main`,
-on version tags matching `v[0-9]*`, and through **Run workflow** in the Actions tab.
+The **Desktop builds** GitHub Actions workflow runs only when you push a version
+tag matching `v[0-9]*`.
 It runs the frontend and Rust tests, then builds a Linux x86_64 AppImage and a
 universal macOS `.app` for Apple Silicon and Intel Macs.
 
