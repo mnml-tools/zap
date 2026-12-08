@@ -758,7 +758,7 @@ td.cell-editing {
 .cell-editor textarea {
   resize: vertical;
   flex: 1;
-  min-width: 100px;
+  min-width: 0;
   width: 100%;
   border: 0;
   outline: 0;
@@ -776,6 +776,10 @@ td.cell-editing {
   color: var(--secondary);
   min-height: 26px;
   padding: 2px 5px;
+}
+.cell-editor select {
+  min-width: 0;
+  max-width: 100%;
 }
 .cell-editor textarea:focus-visible {
   outline: 0;
@@ -1491,8 +1495,28 @@ th:has(.column-sort) {
 .column-sort:hover {
   background: var(--hover);
 }
+.column-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.column-resize {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: col-resize;
+  touch-action: none;
+}
+.column-resize:hover,
+.column-resize:active,
+.column-resize:focus-visible {
+  box-shadow: inset -2px 0 var(--focus);
+}
 .column-sort .key-label {
   margin-left: 0;
+  flex-shrink: 0;
 }
 th[aria-sort='ascending'],
 th[aria-sort='descending'] {

@@ -10,6 +10,7 @@ type Props = {
   data: Page
   draft: DraftRow
   visibleColumns: number[]
+  columnWidths: (number | undefined)[]
   editor: CellEditor | null
   saving: boolean
   onBegin: (column: number) => void
@@ -22,6 +23,7 @@ export function NewTableRow({
   data,
   draft,
   visibleColumns,
+  columnWidths,
   editor,
   saving,
   onBegin,
@@ -54,6 +56,7 @@ export function NewTableRow({
       {visibleColumns.map((column) => (
         <EditableCell
           key={column}
+          width={columnWidths[column]}
           editOnClick
           value={draft.changes[column] ?? null}
           emptyLabel={placeholder ? ' ' : Object.hasOwn(draft.changes, column) ? undefined : 'DEFAULT'}

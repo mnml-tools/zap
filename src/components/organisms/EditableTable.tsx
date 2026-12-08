@@ -14,6 +14,8 @@ import { ContextMenu, ErrorDialog } from '@mnml-tools/ui'
 type Props = {
   data: Page
   visibleColumns: number[]
+  columnWidths: (number | undefined)[]
+  onResizeColumn: (column: number, width: number) => void
   pageSize: number
   page: number
   active: string
@@ -36,6 +38,8 @@ type Props = {
 export function EditableTable({
   data,
   visibleColumns,
+  columnWidths,
+  onResizeColumn,
   page,
   pageSize,
   active,
@@ -111,6 +115,8 @@ export function EditableTable({
                 <ColumnHeader
                   key={index}
                   column={data.columns[index]}
+                  width={columnWidths[index]}
+                  onResize={(width) => onResizeColumn(index, width)}
                   primary={data.primaryKeys.includes(index)}
                   reference={reference && referenceTitle(reference)}
                   sort={sort}
@@ -153,6 +159,7 @@ export function EditableTable({
                 active={active}
                 data={data}
                 visibleColumns={visibleColumns}
+                columnWidths={columnWidths}
                 draft={draft?.rows[key]}
                 editor={editor}
                 saving={saving}
@@ -166,6 +173,7 @@ export function EditableTable({
               draft={row}
               data={data}
               visibleColumns={visibleColumns}
+              columnWidths={columnWidths}
               editor={editor?.tab === active && editor.rowKey === key ? editor : null}
               saving={saving}
               onBegin={(column) => onBeginNew(key, column)}
@@ -182,6 +190,7 @@ export function EditableTable({
             draft={{ original: data.columns.map(() => null), changes: {} }}
             data={data}
             visibleColumns={visibleColumns}
+            columnWidths={columnWidths}
             editor={null}
             saving={saving || !!data.readOnlyReason}
             onBegin={onBeginBlank}

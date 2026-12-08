@@ -14,6 +14,7 @@ type Props = {
   active: string
   data: Page
   visibleColumns: number[]
+  columnWidths: (number | undefined)[]
   draft?: DraftRow
   editor: CellEditor | null
   saving: boolean
@@ -35,6 +36,7 @@ export function EditableTableRow({
   active,
   data,
   visibleColumns,
+  columnWidths,
   draft,
   editor,
   saving,
@@ -86,6 +88,7 @@ export function EditableTableRow({
         return (
           <EditableCell
             key={column}
+            width={columnWidths[column]}
             editOnClick={editingRow}
             selected={selection.includes(column, rowIndex)}
             selectionEvents={{
