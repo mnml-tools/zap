@@ -2457,7 +2457,7 @@ th[aria-sort='descending'] {
 }
 .settings-layout {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
+  grid-template-columns: 160px minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr) auto;
   min-height: 0;
   padding: 0 16px;
@@ -2475,6 +2475,11 @@ th[aria-sort='descending'] {
   justify-content: flex-start;
   border: none;
   box-shadow: none;
+  text-align: left;
+  white-space: normal;
+}
+.settings-navigation button > svg {
+  flex-shrink: 0;
 }
 .settings-navigation button[aria-current='page'] {
   color: var(--focus);
