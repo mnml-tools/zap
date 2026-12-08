@@ -203,7 +203,13 @@ export function EditableTable({
           onDismiss={selection.dismissMenu}
           items={[
             ...(menu.range.mode === 'cells'
-              ? [{ label: 'Copy All Column Values', disabled: !data.rows.length, onSelect: selection.copy }]
+              ? [
+                  {
+                    label: 'Copy All Column Values',
+                    disabled: !data.rows.length,
+                    onSelect: () => selection.copy(menu.range)
+                  }
+                ]
               : []),
             ...(menuRows.length
               ? [
