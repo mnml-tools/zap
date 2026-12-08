@@ -604,10 +604,6 @@
   background: var(--raised);
 }
 
-.data-area > .grid-wrap > table {
-  min-width: 100%;
-}
-
 .data-area > .grid-wrap > table > thead th {
   color: var(--text);
   font:
@@ -620,8 +616,10 @@
   border-bottom-color: var(--border);
 }
 
-.data-area > .grid-wrap > table > :is(thead, tbody) > tr > :last-child {
-  border-right: 0;
+.data-area > .grid-wrap > table > thead .column-sort,
+.data-area > .grid-wrap > table > thead th:not(.row-number, :has(.column-sort)),
+.data-area > .grid-wrap > table > tbody td:not(.row-number, .cell-editing) {
+  padding-inline: 16px;
 }
 
 table {
