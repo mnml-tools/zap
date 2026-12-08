@@ -1,0 +1,12 @@
+#!/bin/sh
+
+if [ "$#" -eq 1 ]; then
+  case "$1" in
+    --patch|--minor|--major)
+      exec node "$(dirname "$0")/scripts/bump-version.mjs" "${1#--}"
+      ;;
+  esac
+fi
+
+echo 'Usage: ./bump-version --patch|--minor|--major' >&2
+exit 1

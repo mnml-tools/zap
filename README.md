@@ -92,9 +92,9 @@ To prepare a release, run one of these commands from the repository root:
 
 | Command | Example |
 | --- | --- |
-| `npm run version:patch` | `1.0.2` → `1.0.3` |
-| `npm run version:minor` | `1.0.2` → `1.1.0` |
-| `npm run version:major` | `1.0.2` → `2.0.0` |
+| `./bump-version --patch` | `1.0.2` → `1.0.3` |
+| `./bump-version --minor` | `1.0.2` → `1.1.0` |
+| `./bump-version --major` | `1.0.2` → `2.0.0` |
 
 Each command synchronizes the npm and Cargo manifests and lockfiles with the
 Tauri configuration. To publish a GitHub Release, commit the changes, then
