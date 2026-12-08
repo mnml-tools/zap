@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useAppShortcut } from '../../hooks/useAppShortcut'
 import type { WorkspaceController } from '../../hooks/useWorkspace'
 import { discardChangesShortcut, saveChangesShortcut } from '../../lib/shortcuts'
@@ -57,7 +58,8 @@ type Props = Pick<
 >
 
 export function TableDataView(props: Props) {
-  const { table, data, loading, saving, currentFilters } = props
+  const { table, data, loading, saving, currentFilters, active } = props
+  const [widthsByTable, setWidthsByTable] = useState<Record<string, Record<string, number>>>({})
 
   useAppShortcut(saveChangesShortcut, !!table && props.changeCount > 0 && !saving && !loading, props.save)
   useAppShortcut(discardChangesShortcut, !!table && props.changeCount > 0 && !saving && !loading, props.discard)
@@ -66,6 +68,22 @@ export function TableDataView(props: Props) {
 
   const hidden = new Set(props.hiddenColumns)
   const visibleColumns = data?.columns.flatMap((column, index) => (hidden.has(column) ? [] : [index])) ?? []
+
+  const savedWidths = widthsByTable[active]
+  const columnWidths =
+    data?.columns.map((column) =>
+      savedWidths && Object.hasOwn(savedWidths, column) ? savedWidths[column] : undefined
+    ) ?? []
+
+  function resizeColumn(index: number, width: number) {
+    const column = data?.columns[index]
+    if (column === undefined) return
+
+    setWidthsByTable((current) => ({
+      ...current,
+      [active]: { ...current[active], [column]: width }
+    }))
+  }
 
   return (
     <>
@@ -123,6 +141,8 @@ export function TableDataView(props: Props) {
             <EditableTable
               key={props.active}
               visibleColumns={visibleColumns}
+              columnWidths={columnWidths}
+              onResizeColumn={resizeColumn}
               data={data}
               pageSize={props.pageSize}
               page={props.page}

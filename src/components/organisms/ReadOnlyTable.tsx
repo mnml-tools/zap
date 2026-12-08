@@ -2,8 +2,15 @@ import type { ClipboardEvent, KeyboardEvent } from 'react'
 import { ContextMenu, ErrorDialog } from '@mnml-tools/ui'
 import { useColumnSelection } from '../../hooks/useColumnSelection'
 import { NullValue } from '../atoms/NullValue'
+import { ColumnResizeHandle } from '../molecules/ColumnResizeHandle'
 
-type Props = { columns: string[]; rows: (string | null)[][]; selectable?: boolean }
+type Props = {
+  columns: string[]
+  rows: (string | null)[][]
+  selectable?: boolean
+  columnWidths?: Record<number, number>
+  onResizeColumn?: (column: number, width: number) => void
+}
 
 const cellMovement: Record<string, [number, number]> = {
   ArrowUp: [-1, 0],
@@ -12,7 +19,7 @@ const cellMovement: Record<string, [number, number]> = {
   ArrowRight: [0, 1]
 }
 
-export function ReadOnlyTable({ columns, rows, selectable = false }: Props) {
+export function ReadOnlyTable({ columns, rows, selectable = false, columnWidths, onResizeColumn }: Props) {
   const selection = useColumnSelection(rows)
   const { menu } = selection
   const rowCount = menu ? Math.abs(menu.range.end - menu.range.anchor) + 1 : 0
@@ -74,9 +81,22 @@ export function ReadOnlyTable({ columns, rows, selectable = false }: Props) {
         <thead>
           <tr>
             <th className="row-number">#</th>
-            {columns.map((column, index) => (
-              <th key={index}>{column}</th>
-            ))}
+            {columns.map((column, index) => {
+              const width = columnWidths?.[index]
+
+              return (
+                <th key={index} style={{ width, minWidth: width, maxWidth: width }}>
+                  {column}
+                  {onResizeColumn && (
+                    <ColumnResizeHandle
+                      column={column}
+                      width={width}
+                      onResize={(width) => onResizeColumn(index, width)}
+                    />
+                  )}
+                </th>
+              )
+            })}
           </tr>
         </thead>
         <tbody>
@@ -102,35 +122,40 @@ export function ReadOnlyTable({ columns, rows, selectable = false }: Props) {
               >
                 {index + 1}
               </td>
-              {row.map((value, column) => (
-                <td
-                  key={column}
-                  title={value ?? 'NULL'}
-                  onPointerDown={
-                    selectable
-                      ? (event) => {
-                          if (event.altKey) {
-                            selection.clear()
-                          } else {
-                            selection.start(event, column, index)
+              {row.map((value, column) => {
+                const width = columnWidths?.[column]
+
+                return (
+                  <td
+                    key={column}
+                    style={{ width, minWidth: width, maxWidth: width }}
+                    title={value ?? 'NULL'}
+                    onPointerDown={
+                      selectable
+                        ? (event) => {
+                            if (event.altKey) {
+                              selection.clear()
+                            } else {
+                              selection.start(event, column, index)
+                            }
                           }
-                        }
-                      : undefined
-                  }
-                  data-selected={selectable && selection.includes(column, index)}
-                  onPointerEnter={selectable ? (event) => selection.extend(event, column, index) : undefined}
-                  onContextMenu={
-                    selectable
-                      ? (event) => {
-                          if (window.getSelection()?.isCollapsed !== false) selection.openMenu(event, column, index)
-                        }
-                      : undefined
-                  }
-                  tabIndex={selectable ? (index === 0 && column === 0 ? 0 : -1) : undefined}
-                >
-                  {value === null ? <NullValue /> : value}
-                </td>
-              ))}
+                        : undefined
+                    }
+                    data-selected={selectable && selection.includes(column, index)}
+                    onPointerEnter={selectable ? (event) => selection.extend(event, column, index) : undefined}
+                    onContextMenu={
+                      selectable
+                        ? (event) => {
+                            if (window.getSelection()?.isCollapsed !== false) selection.openMenu(event, column, index)
+                          }
+                        : undefined
+                    }
+                    tabIndex={selectable ? (index === 0 && column === 0 ? 0 : -1) : undefined}
+                  >
+                    {value === null ? <NullValue /> : value}
+                  </td>
+                )
+              })}
             </tr>
           ))}
         </tbody>

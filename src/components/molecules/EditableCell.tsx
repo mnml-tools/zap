@@ -8,6 +8,7 @@ type CellReference = { title: string; active: boolean; onOpen: () => void }
 
 type Props = {
   value: string | null
+  width?: number
   editable: boolean
   modified: boolean
   saving: boolean
@@ -25,6 +26,7 @@ const referenceShortcut = macPlatform ? '⌘-click' : 'Ctrl+click'
 
 export function EditableCell({
   value,
+  width,
   editable,
   modified,
   saving,
@@ -62,6 +64,7 @@ export function EditableCell({
 
         selectionEvents?.onPointerDown?.(event)
       }}
+      style={{ width, minWidth: width, maxWidth: width }}
       data-selected={selected}
       tabIndex={editable && !saving ? 0 : undefined}
       className={classes.filter(Boolean).join(' ')}
