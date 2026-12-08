@@ -74,9 +74,7 @@ export function useColumnSelection(rows: Page['rows'], edits?: { page: Page; dra
     })
   }
 
-  async function copy(selection = menu?.range) {
-    if (!selection) return
-
+  async function copy(selection: Range) {
     const { column, anchor, end, mode } = selection
     const separator = mode === 'rows' ? '\t' : ','
     const text = rows
